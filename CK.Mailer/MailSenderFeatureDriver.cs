@@ -27,8 +27,7 @@ namespace CK.Mailer;
 /// A remote has no "MailSender": declaring it on a remote is an error.
 /// </summary>
 [PartyFeature( MailSenderFeatureName, TypeActivation.ByDefault )]
-[Configuration<MailSenderConfiguration>]
-public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver
+public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver<MailSenderConfiguration>
 {
     /// <summary>
     /// The feature name: "MailSender".
@@ -89,7 +88,7 @@ public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver
                 }
             }
         }
-        var defaultName = GetModel<MailSenderConfiguration>( local ).Default;
+        var defaultName = GetModel( local ).Default;
         if( defaultName != null && defaultName.Length == 0 ) defaultName = null;
         var mailSenders = new MailSenders( local, senders, defaultName );
         // A relay (named "$...") is added later by its driver: only a configured sender can be checked here.

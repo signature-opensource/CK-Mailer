@@ -32,7 +32,6 @@ namespace CK.Mailer.MailKit;
 /// </code>
 /// </summary>
 [PartyFeatureOption( "MailKit", TypeActivation.Optional )]
-[Configuration<MailKitOptionConfiguration>]
 [ConfigurationSecret( "Party:Senders:*:Password" )]
 public sealed class MailKitOption : MailSenderOption
 {

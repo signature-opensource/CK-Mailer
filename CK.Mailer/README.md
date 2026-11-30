@@ -82,7 +82,6 @@ reader's and the model's `Validate`), the secrets are declared for the builder:
 
 ```csharp
 [PartyFeatureOption( "MailKit", TypeActivation.Optional )]
-[Configuration<MailKitOptionConfiguration>]
 [ConfigurationSecret( "Party:Senders:*:Password" )]
 public sealed class MailKitOption : MailSenderOption
 {

@@ -7,7 +7,7 @@ namespace CK.Mailer;
 /// Base class of the options of the "MailSender" feature that define senders: one option per sender kind ("MailKit"),
 /// its configuration model holds the named senders of this kind
 /// (<c>"MailKit": { "Senders": { "NoReply": {...}, "Support": {...} } }</c>). A concrete option is decorated with its
-/// <see cref="PartyFeatureOptionAttribute"/> and its <c>[Configuration&lt;TModel&gt;]</c>.
+/// <see cref="PartyFeatureOptionAttribute"/>, its constructor receives its configuration model.
 /// </summary>
 public abstract class MailSenderOption : IPartyComponentOption<MailSenderFeatureDriver>
 {
