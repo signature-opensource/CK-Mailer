@@ -26,7 +26,7 @@ namespace CK.Mailer;
 /// Enabled by default: a local party without "MailSender" section has no sender (sending a mail fails with an error).
 /// A remote has no "MailSender": declaring it on a remote is an error.
 /// </summary>
-[PartyFeature( MailSenderFeatureName, TypeActivation.ByDefault )]
+[PartyFeature( MailSenderFeatureName, OptOut = true )]
 public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver<MailSenderConfiguration>
 {
     /// <summary>

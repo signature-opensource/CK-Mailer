@@ -27,7 +27,7 @@ namespace CK.AppIdentity.MailRelay;
 /// local party gives its role. An application that sends its own mails needs neither: its "MailSender" is enough.
 /// </para>
 /// </summary>
-[PartyFeature( MailRelayFeatureName, TypeActivation.Optional, Side = FeatureSide.Local )]
+[PartyFeature( MailRelayFeatureName, Side = FeatureSide.Local )]
 [Requires<RemoteMailRelayFeatureDriver>]
 public sealed class LocalMailRelayFeatureDriver : ApplicationIdentityFeatureDriver
 {

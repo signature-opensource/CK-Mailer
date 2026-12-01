@@ -81,7 +81,7 @@ class, the named entries are one of its properties). Its constructor receives th
 reader's and the model's `Validate`), the secrets are declared for the builder:
 
 ```csharp
-[PartyFeatureOption( "MailKit", TypeActivation.Optional )]
+[PartyFeatureOption( "MailKit" )]
 [ConfigurationSecret( "Party:Senders:*:Password" )]
 public sealed class MailKitOption : MailSenderOption
 {

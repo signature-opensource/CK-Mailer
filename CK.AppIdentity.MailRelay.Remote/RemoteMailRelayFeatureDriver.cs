@@ -21,7 +21,7 @@ namespace CK.AppIdentity.MailRelay;
 /// In a local party that declares "MailRelay" (it is a relay), the remotes that declare "MailRelayRemote" are the
 /// parties that may send their mails through it (CK.AppIdentity.MailRelay.Local): they are not senders.
 /// </summary>
-[PartyFeature( "MailRelay", TypeActivation.Optional, Side = FeatureSide.Remote )]
+[PartyFeature( "MailRelay", Side = FeatureSide.Remote )]
 public sealed class RemoteMailRelayFeatureDriver : ApplicationIdentityFeatureDriver
 {
     readonly PocoDirectory _pocos;
