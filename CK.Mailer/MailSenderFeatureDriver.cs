@@ -118,8 +118,7 @@ public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver<M
 /// <summary>
 /// The configuration of the "MailSender" feature of a local party (its senders are the ones of its options).
 /// </summary>
-[ConfigurationModel]
-public sealed class MailSenderConfiguration
+public sealed class MailSenderConfiguration : IConfigurationModel
 {
     /// <summary>
     /// Gets the name of the default sender: required when there are several senders (a relay is named after its remote:

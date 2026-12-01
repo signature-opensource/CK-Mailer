@@ -60,7 +60,6 @@ public sealed class MailKitOption : MailSenderOption
 /// <summary>
 /// The configuration of the "MailKit" option of the "MailSender" feature: its senders by name.
 /// </summary>
-[ConfigurationModel]
 public sealed class MailKitOptionConfiguration : IConfigurationModel
 {
     /// <summary>
@@ -86,7 +85,6 @@ public sealed class MailKitOptionConfiguration : IConfigurationModel
 /// <summary>
 /// The configuration of a MailKit sender (see <see cref="MailKitSenderOptions"/>).
 /// </summary>
-[ConfigurationModel]
 public sealed class MailKitSenderConfiguration : IConfigurationModel
 {
     /// <summary>
