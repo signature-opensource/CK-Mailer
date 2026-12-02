@@ -14,7 +14,7 @@ The "MailSender" section of a local party holds its senders, grouped by kind (an
 one named; `"Default"` names the default sender:
 
 ```jsonc
-"CK-AppIdentity": {
+"AppIdentity": {
   "Local": {
     "MailSender": {
       "MailKit": {

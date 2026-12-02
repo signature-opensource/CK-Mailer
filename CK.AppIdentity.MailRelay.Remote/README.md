@@ -10,15 +10,15 @@ credentials). Each remote that declares "MailRelayRemote" is a sender of its loc
 ## Configuration
 
 ```jsonc
-"CK-AppIdentity": {
+"AppIdentity": {
   "FullName": "Signature/$Front",
   "Local": {
     "MailSender": { "Default": "$CorpRelay" }   // Required when the party has several senders.
   },
-  "Parties": [
-    { "PartyName": "$CorpRelay", "Address": "...", "MailRelayRemote": { "Sender": "Support" } },   // The relay's "Support" sender.
-    { "PartyName": "$PartnerRelay", "Address": "...", "MailRelayRemote": true }                    // The relay chooses.
-  ]
+  "Remotes": {
+    "CorpRelay": { "Address": "...", "MailRelayRemote": { "Sender": "Support" } },   // The relay's "Support" sender.
+    "PartnerRelay": { "Address": "...", "MailRelayRemote": true }                    // The relay chooses.
+  }
 }
 ```
 

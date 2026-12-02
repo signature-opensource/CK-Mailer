@@ -13,7 +13,7 @@ The relay declares "MailRelay" and has senders; the remotes that may send their 
 (the feature is opt-in):
 
 ```jsonc
-"CK-AppIdentity": {
+"AppIdentity": {
   "FullName": "Signature/$Backend",
   "Local": {
     "MailRelay": { "Sender": "Relayed" },   // Optional (or "MailRelay": true): the sender used when the caller names none.
@@ -27,9 +27,9 @@ The relay declares "MailRelay" and has senders; the remotes that may send their 
       "Default": "NoReply"
     }
   },
-  "Parties": [
-    { "PartyName": "$Front", "MailRelayRemote": true }
-  ]
+  "Remotes": {
+    "Front": { "MailRelayRemote": true }
+  }
 }
 ```
 

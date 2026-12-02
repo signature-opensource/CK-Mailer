@@ -10,7 +10,7 @@ namespace CK.Mailer.Tests;
 [TestFixture]
 public class MailKitOptionTests
 {
-    const string Path = "CK-AppIdentity:Local:MailSender:MailKit";
+    const string Path = "AppIdentity:Local:MailSender:MailKit";
 
     // A JSON null is not a value: "must be a value, not a section".
     static string Expected( string json, string message ) => json == "null" ? "not a section" : message;
@@ -18,7 +18,7 @@ public class MailKitOptionTests
     // Reads the configuration of the "MailKit" option with a "NoReply" sender: null on error (the errors are returned).
     static (MailKitOptionConfiguration? Model, string[] Errors) Read( string senderJson )
     {
-        var section = ImmutableConfigurationSection.CreateFromJson( "CK-AppIdentity:Local:MailSender", "MailKit", $$"""{ "Senders": { "NoReply": {{senderJson}} } }""" );
+        var section = ImmutableConfigurationSection.CreateFromJson( "AppIdentity:Local:MailSender", "MailKit", $$"""{ "Senders": { "NoReply": {{senderJson}} } }""" );
         var c = new UserMessageCollector( new CurrentCultureInfo( new TranslationService(), NormalizedCultureInfo.CodeDefault ) );
         ConfigurationModelReader.TryRead<MailKitOptionConfiguration>( section, Path, c, out var m );
         return (m, c.UserMessages.Where( x => x.Level == UserMessageLevel.Error ).Select( x => x.Text ).ToArray());

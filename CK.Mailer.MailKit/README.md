@@ -10,7 +10,7 @@ The configuration is a model ([`MailKitOptionConfiguration`](MailKitOption.cs)):
 sender are MailKit's ([`MailKitSenderConfiguration`](MailKitOption.cs)). All of them (the defaults are in comments; a
 key without default is absent when it is not configured, `null` is not a value):
 ```jsonc
-"CK-AppIdentity": {
+"AppIdentity": {
   "Local": {
     "MailSender": {
       "MailKit": {

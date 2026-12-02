@@ -13,10 +13,10 @@ namespace CK.AppIdentity.MailRelay;
 /// sender, a destroyed one removes it.
 /// <code>
 /// "MailSender": { "Default": "$CorpRelay" },  // Required when the party has several senders.
-/// "Parties": [
-///   { "PartyName": "CorpRelay", "MailRelayRemote": { "Sender": "Support" } },  // The relay's "Support" sender.
-///   { "PartyName": "PartnerRelay", "MailRelayRemote": true }                   // The relay chooses.
-/// ]
+/// "Remotes": {
+///   "CorpRelay": { "MailRelayRemote": { "Sender": "Support" } },  // The relay's "Support" sender.
+///   "PartnerRelay": { "MailRelayRemote": true }                   // The relay chooses.
+/// }
 /// </code>
 /// Its model is <see cref="MailRelayRemoteConfiguration"/>.
 /// In a local party that declares "MailRelay" (it is a relay), the remotes that declare "MailRelayRemote" are the

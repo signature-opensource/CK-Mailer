@@ -70,10 +70,10 @@ public class MailRelayTests
             senderConfiguration: c =>
             {
                 if( strict ) Strict( c, "Sender" );
-                c["Parties:0:Address"] = Address;
+                c["Remotes:Listener:Address"] = Address;
                 // The relay: the "Local" of this party doesn't declare "MailRelay".
-                if( callerSender != null ) c["Parties:0:MailRelayRemote:Sender"] = callerSender;
-                else c["Parties:0:MailRelayRemote"] = "true";
+                if( callerSender != null ) c["Remotes:Listener:MailRelayRemote:Sender"] = callerSender;
+                else c["Remotes:Listener:MailRelayRemote"] = "true";
             },
             senderTypes: _remoteTypes,
             listenerConfiguration: c =>
@@ -85,7 +85,7 @@ public class MailRelayTests
                 Sender( c, "NoReply" );
                 Sender( c, "Support" );
                 c["Local:MailSender:Default"] = "NoReply";
-                if( remoteAllowed ) c["Parties:0:MailRelayRemote"] = "true";
+                if( remoteAllowed ) c["Remotes:Sender:MailRelayRemote"] = "true";
             },
             listenerTypes: _relayTypes );
     }

@@ -54,8 +54,8 @@ public class MailSenderTests
         var map = await GetMapAsync();
         var builder = Host.CreateEmptyApplicationBuilder( new HostApplicationBuilderSettings { DisableDefaults = true } );
         builder.AddApplicationIdentityServiceConfiguration();
-        builder.Configuration["CK-AppIdentity:FullName"] = "Domain/$MailerTests/#Dev";
-        configure( builder.Configuration.GetSection( "CK-AppIdentity" ) );
+        builder.Configuration["AppIdentity:FullName"] = "Domain/$MailerTests/#Dev";
+        configure( builder.Configuration.GetSection( "AppIdentity" ) );
         builder.Services.AddStObjMap( TestHelper.Monitor, map );
         var app = builder.CKBuild();
         try
@@ -127,8 +127,7 @@ public class MailSenderTests
         using var app = await StartAsync( c =>
         {
             Sender( c, "Local:", "Root" );
-            c["Parties:0:FullName"] = "Acme/$Acme";
-            Sender( c, "Parties:0:Local:", "Acme" );
+            Sender( c, "Tenants:Acme:Local:", "Acme" );
         } );
         var root = app.Services.GetRequiredService<ApplicationIdentityService>();
         var acme = root.TenantDomains.Single();
@@ -159,14 +158,13 @@ public class MailSenderTests
             Sender( c, "Local:", "A" );
             c["Local:MailSender:Default"] = "C";
         } );
-        await StartMustFailAsync( "'CK-AppIdentity:Local:MailSender:MailKit:Senders:$A': invalid sender name", c => c["Local:MailSender:MailKit:Senders:$A:SendEmail"] = "false" );
-        await StartMustFailAsync( "'CK-AppIdentity:Local:MailSender:MailKit:Senders' must define at least one sender", c => c["Local:MailSender:MailKit"] = "true" );
-        await StartMustFailAsync( "Unknown key 'CK-AppIdentity:Local:MailSender:MailKit:Senders:A:Hots'", c => c["Local:MailSender:MailKit:Senders:A:Hots"] = "smtp.acme.com" );
-        await StartMustFailAsync( "Unknown key 'CK-AppIdentity:Local:MailSender:MailKit:A'", c => c["Local:MailSender:MailKit:A:SendEmail"] = "false" );
+        await StartMustFailAsync( "'AppIdentity:Local:MailSender:MailKit:Senders:$A': invalid sender name", c => c["Local:MailSender:MailKit:Senders:$A:SendEmail"] = "false" );
+        await StartMustFailAsync( "'AppIdentity:Local:MailSender:MailKit:Senders' must define at least one sender", c => c["Local:MailSender:MailKit"] = "true" );
+        await StartMustFailAsync( "Unknown key 'AppIdentity:Local:MailSender:MailKit:Senders:A:Hots'", c => c["Local:MailSender:MailKit:Senders:A:Hots"] = "smtp.acme.com" );
+        await StartMustFailAsync( "Unknown key 'AppIdentity:Local:MailSender:MailKit:A'", c => c["Local:MailSender:MailKit:A:SendEmail"] = "false" );
         await StartMustFailAsync( "a remote has no mail sender", c =>
         {
-            c["Parties:0:PartyName"] = "R";
-            Sender( c, "Parties:0:", "A" );
+            Sender( c, "Remotes:R:", "A" );
         } );
     }
 }
