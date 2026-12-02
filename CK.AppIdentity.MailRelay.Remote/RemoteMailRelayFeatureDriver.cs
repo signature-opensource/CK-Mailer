@@ -18,11 +18,12 @@ namespace CK.AppIdentity.MailRelay;
 ///   { "PartyName": "PartnerRelay", "MailRelayRemote": true }                   // The relay chooses.
 /// ]
 /// </code>
+/// Its model is <see cref="MailRelayRemoteConfiguration"/>.
 /// In a local party that declares "MailRelay" (it is a relay), the remotes that declare "MailRelayRemote" are the
 /// parties that may send their mails through it (CK.AppIdentity.MailRelay.Local): they are not senders.
 /// </summary>
 [PartyFeature( "MailRelay", Side = FeatureSide.Remote )]
-public sealed class RemoteMailRelayFeatureDriver : ApplicationIdentityFeatureDriver
+public sealed class RemoteMailRelayFeatureDriver : ApplicationIdentityFeatureDriver<MailRelayRemoteConfiguration>
 {
     readonly PocoDirectory _pocos;
     readonly ConcurrentDictionary<IRemoteParty, RelayEmailSender> _relays;
@@ -104,7 +105,7 @@ public sealed class RemoteMailRelayFeatureDriver : ApplicationIdentityFeatureDri
             monitor.Error( $"'{remote}' declares \"{GetFeatureName( remote )}\" but '{remote.Owner}' has no \"MailSender\" feature (it is off): the relay cannot be one of its senders." );
             return false;
         }
-        var senderName = remote.Configuration.TryGetFeatureSection( GetFeatureName( remote ), "Sender" )?.Value;
+        var senderName = GetModel( remote ).Sender;
         if( senderName != null && senderName.Length == 0 ) senderName = null;
         var sender = new RelayEmailSender( remote, _pocos, senderName );
         if( !senders.TryAdd( monitor, remote.PartyName, sender ) ) return false;

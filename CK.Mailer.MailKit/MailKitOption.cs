@@ -32,7 +32,6 @@ namespace CK.Mailer.MailKit;
 /// </code>
 /// </summary>
 [PartyFeatureOption( "MailKit" )]
-[ConfigurationSecret( "Party:Senders:*:Password" )]
 public sealed class MailKitOption : MailSenderOption
 {
     readonly IReadOnlyDictionary<string, IEmailSender> _senders;
@@ -123,10 +122,10 @@ public sealed class MailKitSenderConfiguration : IConfigurationModel
     public string? User { get; init; }
 
     /// <summary>
-    /// Gets the password at the SMTP server: a secret, its configuration is a handle (<c>{ "$SECRET": "&lt;Name&gt;" }</c>).
+    /// Gets the password at the SMTP server: a secret (its type says it), its configuration is a handle
+    /// (<c>{ "$SECRET": "&lt;Name&gt;" }</c>).
     /// </summary>
-    [ConfigurationSecret]
-    public string? Password { get; init; }
+    public ConfigurationSecretValue? Password { get; init; }
 
     /// <summary>
     /// Gets how the connection is secured (MailKit's choice from the port by default).
@@ -158,7 +157,9 @@ public sealed class MailKitSenderConfiguration : IConfigurationModel
         {
             context.Error( $"'{context.Path}:Port' = '{Port}': a positive port is expected." );
         }
-        if( RequiresAuthentication && (string.IsNullOrWhiteSpace( User ) || string.IsNullOrWhiteSpace( Password )) )
+        // A handle is resolved at run time (the tools read it before).
+        if( RequiresAuthentication
+            && (string.IsNullOrWhiteSpace( User ) || Password is not { } p || (!p.IsHandle && string.IsNullOrWhiteSpace( p.Value ))) )
         {
             context.Error( $"'{context.Path}': \"User\" and \"Password\" are required when \"RequiresAuthentication\" is true (the default)." );
         }
@@ -182,7 +183,8 @@ public sealed class MailKitSenderConfiguration : IConfigurationModel
             if( RequiresAuthentication )
             {
                 o.User = User;
-                o.Password = Password;
+                // At run time, the handles of the secrets are resolved: it is a value.
+                o.Password = Password?.Value;
             }
         }
         return o;

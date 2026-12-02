@@ -33,6 +33,7 @@ credentials). Each remote that declares "MailRelayRemote" is a sender of its loc
 
 | Type | |
 |---|---|
+| [`MailRelayRemoteConfiguration`](MailRelayRemoteConfiguration.cs) | The model of the `"MailRelayRemote"` section of a relay remote: its `"Sender"` (any other key is a configuration problem, an error under `StrictConfigurationMode`). |
 | [`RemoteMailRelayFeatureDriver`](RemoteMailRelayFeatureDriver.cs) | The driver of the "MailRelay" feature on this side: it adds a sender, named after the remote, to the `MailSenders` of the local party of each remote that declares "MailRelayRemote". |
 | [`RelayEmailSender`](RelayEmailSender.cs) | The sender of a relay (internal): it sends a mail as an `ISendMailCommand` of [CK.IO.MailRelay](../CK.IO.MailRelay/README.md) on the Cris channel to the relay, with the `"Sender"` of the remote, and waits for its `ISendMailResult` (30 seconds at most). |
 

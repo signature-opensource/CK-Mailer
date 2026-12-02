@@ -20,7 +20,7 @@ namespace CK.AppIdentity.MailRelay;
 /// The mails are sent with a sender of the relay ("MailSender" feature, CK.Mailer): the one that the caller names
 /// (<c>"MailRelayRemote": { "Sender": "..." }</c> on its remote), else the relay's <c>"MailRelay": { "Sender" }</c>, else its
 /// default sender. A relay has no relay sender (its "MailRelayRemote" remotes are its callers): a mail is never relayed twice.
-/// A relay without sender is an error.
+/// A relay without sender is an error. Its model is <see cref="MailRelayConfiguration"/>.
 /// </para>
 /// <para>
 /// This package and CK.AppIdentity.MailRelay.Remote can be referenced by the same application: the "MailRelay" of each
@@ -29,7 +29,7 @@ namespace CK.AppIdentity.MailRelay;
 /// </summary>
 [PartyFeature( MailRelayFeatureName, Side = FeatureSide.Local )]
 [Requires<RemoteMailRelayFeatureDriver>]
-public sealed class LocalMailRelayFeatureDriver : ApplicationIdentityFeatureDriver
+public sealed class LocalMailRelayFeatureDriver : ApplicationIdentityFeatureDriver<MailRelayConfiguration>
 {
     /// <summary>
     /// The feature name: "MailRelay".
@@ -55,14 +55,14 @@ public sealed class LocalMailRelayFeatureDriver : ApplicationIdentityFeatureDriv
     public bool IsAllowedCaller( IRemoteParty caller ) => IsAllowedFeature( caller.Owner ) && IsAllowedFeature( caller );
 
     /// <summary>
-    /// Gets the configured sender of a relay (<c>"MailRelay": { "Sender": "..." }</c>): the one used when the caller names
-    /// none. Null: the relay's default sender.
+    /// Gets the configured sender of a relay (<c>"MailRelay": { "Sender": "..." }</c>, see <see cref="MailRelayConfiguration"/>):
+    /// the one used when the caller names none. Null: the relay's default sender.
     /// </summary>
     /// <param name="relay">The local party that is a relay.</param>
     /// <returns>The sender name or null.</returns>
     public string? GetConfiguredSender( ILocalParty relay )
     {
-        var name = relay.LocalConfiguration.TryGetFeatureSection( MailRelayFeatureName, "Sender" )?.Value;
+        var name = GetModel( relay ).Sender;
         return string.IsNullOrEmpty( name ) ? null : name;
     }
 

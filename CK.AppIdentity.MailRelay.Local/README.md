@@ -41,6 +41,7 @@ its senders, is a start-up error.
 
 | Type | |
 |---|---|
+| [`MailRelayConfiguration`](MailRelayConfiguration.cs) | The model of the `"MailRelay"` section of a relay: its `"Sender"` (any other key is a configuration problem, an error under `StrictConfigurationMode`). |
 | [`LocalMailRelayFeatureDriver`](LocalMailRelayFeatureDriver.cs) | The driver of the "MailRelay" feature on this side. `LocalMailRelayFeatureDriver.IsAllowedCaller` tells whether a remote may send its mails here, `LocalMailRelayFeatureDriver.GetConfiguredSender` gives the relay's `"Sender"`. |
 | [`MailRelayHandler`](MailRelayHandler.cs) | Handles the `ISendMailCommand` of [CK.IO.MailRelay](../CK.IO.MailRelay/README.md): it refuses a caller that is not allowed, an unknown sender and a relay sender (the `ISendMailResult` carries the error), and sends the mail. |
 

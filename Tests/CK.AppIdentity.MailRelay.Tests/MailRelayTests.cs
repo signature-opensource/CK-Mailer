@@ -53,13 +53,23 @@ public class MailRelayTests
         c[$"Local:MailSender:MailKit:Senders:{name}:PickupDirectory"] = Folder( name );
     }
 
+    // Strict mode: a configuration problem fails the start (in the "#Dev" environment, it is a warning), with a store
+    // that only the current user can write.
+    static void Strict( IConfiguration c, string name )
+    {
+        c["StrictConfigurationMode"] = "true";
+        c["StoreRootPath"] = TestHelper.CleanupFolder( Path.Combine( Path.GetTempPath(), $"CK-Mailer-MailRelay-Tests-Strict-{name}" ) );
+    }
+
     static Task<RunningApplicationPair> CreatePairAsync( bool remoteAllowed = true,
                                                          string? callerSender = null,
-                                                         string? relaySender = null )
+                                                         string? relaySender = null,
+                                                         bool strict = false )
     {
         return RunningApplication.CreatePairAsync( TestHelper.Monitor,
             senderConfiguration: c =>
             {
+                if( strict ) Strict( c, "Sender" );
                 c["Parties:0:Address"] = Address;
                 // The relay: the "Local" of this party doesn't declare "MailRelay".
                 if( callerSender != null ) c["Parties:0:MailRelayRemote:Sender"] = callerSender;
@@ -68,6 +78,7 @@ public class MailRelayTests
             senderTypes: _remoteTypes,
             listenerConfiguration: c =>
             {
+                if( strict ) Strict( c, "Listener" );
                 c["Defaults:Transport:ListeningAddress:tcp"] = Address["tcp:".Length..];
                 if( relaySender != null ) c["Local:MailRelay:Sender"] = relaySender;
                 else c["Local:MailRelay"] = "true";
@@ -119,6 +130,22 @@ public class MailRelayTests
             Encoding.UTF8.GetString( content.ToArray() ).ShouldBe( "Read me." );
         }
         message.BodyParts.OfType<MimePart>().ShouldContain( p => p.ContentId == "logo" );
+    }
+
+    [Test]
+    [CancelAfter( 60_000 )]
+    public async Task the_Sender_of_both_sides_is_read_by_their_model_in_StrictConfigurationMode_Async()
+    {
+        // "Sender" is a key of the models of the two sides (MailRelayConfiguration and MailRelayRemoteConfiguration): it
+        // is not an unknown key, even when a configuration problem fails the start.
+        await using( var pair = await CreatePairAsync( callerSender: "Support", relaySender: "NoReply", strict: true ) )
+        {
+            ShouldBeSentBy( await pair.Sender.Services.GetRequiredService<IDefaultEmailSender>().SendAsync( TestHelper.Monitor, Mail() ), "Support" );
+        }
+        await using( var pair = await CreatePairAsync( relaySender: "Support", strict: true ) )
+        {
+            ShouldBeSentBy( await pair.Sender.Services.GetRequiredService<IDefaultEmailSender>().SendAsync( TestHelper.Monitor, Mail() ), "Support" );
+        }
     }
 
     [Test]

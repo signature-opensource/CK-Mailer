@@ -106,7 +106,7 @@ public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver<M
     // remotes below it too, it is not an error.
     static bool CheckRemote( IActivityMonitor monitor, IRemoteParty remote )
     {
-        if( remote.Configuration.Configuration.TryGetSection( MailSenderFeatureName ) != null )
+        if( remote.Configuration.HasOwnKey( MailSenderFeatureName ) )
         {
             monitor.Error( $"'{remote}' declares \"{MailSenderFeatureName}\": a remote has no mail sender (\"{MailSenderFeatureName}\" is a feature of a local party)." );
             return false;
