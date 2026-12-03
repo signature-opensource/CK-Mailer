@@ -53,10 +53,10 @@ public class MailSenderTests
     {
         var map = await GetMapAsync();
         var builder = Host.CreateEmptyApplicationBuilder( new HostApplicationBuilderSettings { DisableDefaults = true } );
-        builder.AddApplicationIdentityServiceConfiguration();
         builder.Configuration["AppIdentity:FullName"] = "Domain/$MailerTests/#Dev";
         configure( builder.Configuration.GetSection( "AppIdentity" ) );
         builder.Services.AddStObjMap( TestHelper.Monitor, map );
+        map.ConfigureHost( builder );
         var app = builder.CKBuild();
         try
         {
