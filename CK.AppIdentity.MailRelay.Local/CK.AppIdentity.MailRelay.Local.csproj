@@ -8,7 +8,5 @@
   <ItemGroup>
     <ProjectReference Include="..\CK.IO.MailRelay\CK.IO.MailRelay.csproj" />
     <ProjectReference Include="..\CK.Mailer\CK.Mailer.csproj" />
-    <!-- The Local side requires the Remote side: the "MailRelayRemote" key of a remote is read by both sides. -->
-    <ProjectReference Include="..\CK.AppIdentity.MailRelay.Remote\CK.AppIdentity.MailRelay.Remote.csproj" />
   </ItemGroup>
 </Project>

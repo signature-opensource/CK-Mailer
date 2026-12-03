@@ -28,7 +28,6 @@ namespace CK.AppIdentity.MailRelay;
 /// </para>
 /// </summary>
 [PartyFeature( MailRelayFeatureName, Side = FeatureSide.Local )]
-[Requires<RemoteMailRelayFeatureDriver>]
 public sealed class LocalMailRelayFeatureDriver : ApplicationIdentityFeatureDriver<MailRelayConfiguration>
 {
     /// <summary>

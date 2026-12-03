@@ -27,7 +27,7 @@ public class MailRelayTests
     const string Address = "tcp:127.0.0.1:37160";
 
     static readonly Type[] _mailerTypes = [typeof( MailSenderFeatureDriver ),
-                                           typeof( DefaultEmailSenderRegistration ),
+                                           typeof( DefaultEmailSender ),
                                            typeof( ISendMailCommand ),
                                            typeof( ISendMailResult ),
                                            typeof( IMailAddress ),

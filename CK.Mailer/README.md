@@ -70,7 +70,7 @@ throw. A package that sends mails on behalf of a party and needs a specific send
 | [`MailSenders`](MailSenders.cs) | The senders of a local party: `Names`, `Find`, `Default`, `GetSender( name )`; `TryAdd` and `Remove` for the packages that add senders at run time (the relays). |
 | [`MailSenderOption`](MailSenderOption.cs) | The base class of a sender kind: an option of the feature whose configuration model holds named senders. |
 | [`MailSenderConfiguration`](MailSenderFeatureDriver.cs) | The configuration model of the feature: its `Default`. |
-| [`IEmailSender`](IEmailSender.cs), [`IDefaultEmailSender`](IDefaultEmailSender.cs) | A sender, and the default sender of the root party (a singleton service). |
+| [`IEmailSender`](IEmailSender.cs), [`IDefaultEmailSender`](IDefaultEmailSender.cs) | A sender, and the default sender of the root party (a singleton auto service: [`DefaultEmailSender`](DefaultEmailSender.cs); without generated code, `DefaultEmailSender.AddDefaultEmailSender` registers it). |
 | [`SimpleEmail`](Models/SimpleEmail.cs), [`SendResponse`](Models/SendResponse.cs) | The mail (properties or a fluent builder) and the result of its sending (`MessageId`, `ErrorMessages`). |
 
 ## A sender kind
