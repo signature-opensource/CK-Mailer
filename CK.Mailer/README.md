@@ -78,11 +78,11 @@ throw. A package that sends mails on behalf of a party and needs a specific send
 A new kind of sender is an option of the "MailSender" feature: a class that specializes `MailSenderOption`, decorated with
 its name, its activation and its configuration model, whose senders are a dictionary by name (`"Senders"`: a model is a
 class, the named entries are one of its properties). Its constructor receives the checked model (the errors are the
-reader's and the model's `Validate`), the secrets are declared for the builder:
+reader's and the model's `Validate`); a secret is a `ConfigurationSecretValue` property of the model (the `Password` of
+`MailKitSenderConfiguration`): the builder finds it there.
 
 ```csharp
 [PartyFeatureOption( "MailKit" )]
-[ConfigurationSecret( "Party:Senders:*:Password" )]
 public sealed class MailKitOption : MailSenderOption
 {
     public MailKitOption( MailKitOptionConfiguration configuration )
