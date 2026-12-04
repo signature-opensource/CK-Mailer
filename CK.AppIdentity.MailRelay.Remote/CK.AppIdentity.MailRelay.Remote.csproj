@@ -4,7 +4,7 @@
     <RootNamespace>CK.AppIdentity.MailRelay</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppIdentity.Cris" Version="4.0.0-0.ucc.0.ci.155" />
+    <PackageReference Include="CK.AppIdentity.Cris" Version="4.0.0-0.ucc.0.ci.157" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.IO.MailRelay\CK.IO.MailRelay.csproj" />
