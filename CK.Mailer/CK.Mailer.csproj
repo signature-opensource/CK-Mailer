@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.ActivityMonitor.SimpleSender" Version="28.0.0-0.uc.1" />
-    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.7.ci.36" />
+    <PackageReference Include="CK.ActivityMonitor.SimpleSender" Version="28.0.0-0.uc.2" />
+    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.8" />
   </ItemGroup>
 </Project>
