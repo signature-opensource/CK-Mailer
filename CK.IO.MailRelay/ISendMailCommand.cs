@@ -14,7 +14,7 @@ namespace CK.IO.MailRelay;
 /// </para>
 /// </summary>
 [Internal]
-public interface ISendMailCommand : ICommand<ISendMailResult>, ICommandEndpointOnly
+public partial interface ISendMailCommand : ICommand<ISendMailResult>, ICommandEndpointOnly
 {
     /// <summary>
     /// Gets or sets the name of the sender of the relay to use ("MailRelayRemote": { "Sender": "Support" } on the remote
