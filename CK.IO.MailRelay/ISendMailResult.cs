@@ -6,7 +6,7 @@ namespace CK.IO.MailRelay;
 /// <summary>
 /// The result of a <see cref="ISendMailCommand"/>: the mail has been sent when there is no error message.
 /// </summary>
-public interface ISendMailResult : IPoco
+public partial interface ISendMailResult : IPoco
 {
     /// <summary>
     /// Gets or sets the message identifier given by the relay's sender.

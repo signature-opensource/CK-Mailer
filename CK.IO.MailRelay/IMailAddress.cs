@@ -5,7 +5,7 @@ namespace CK.IO.MailRelay;
 /// <summary>
 /// A mail address and its optional display name.
 /// </summary>
-public interface IMailAddress : IPoco
+public partial interface IMailAddress : IPoco
 {
     /// <summary>
     /// Gets or sets the address.

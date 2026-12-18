@@ -5,7 +5,7 @@ namespace CK.IO.MailRelay;
 /// <summary>
 /// An attachment of a <see cref="ISendMailCommand"/>, or an inline image of its HTML body.
 /// </summary>
-public interface IMailAttachment : IPoco
+public partial interface IMailAttachment : IPoco
 {
     /// <summary>
     /// Gets or sets the file name.
