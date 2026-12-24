@@ -6,6 +6,7 @@ namespace CK.AppIdentity.MailRelay;
 /// The configuration model of the Local side of the "MailRelay" feature: the <c>"MailRelay"</c> section of a local party
 /// that is a relay (see <see cref="LocalMailRelayFeatureDriver"/>).
 /// </summary>
+[ConfigurationModel]
 public sealed class MailRelayConfiguration : IConfigurationModel
 {
     /// <summary>

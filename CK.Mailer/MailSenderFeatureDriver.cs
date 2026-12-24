@@ -118,6 +118,7 @@ public sealed class MailSenderFeatureDriver : ApplicationIdentityFeatureDriver<M
 /// <summary>
 /// The configuration of the "MailSender" feature of a local party (its senders are the ones of its options).
 /// </summary>
+[ConfigurationModel]
 public sealed class MailSenderConfiguration : IConfigurationModel
 {
     /// <summary>
